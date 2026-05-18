@@ -598,6 +598,14 @@ text_transform <- function(
   stop_if_not_gt_tbl(data = data)
   rlang::check_required(fn)
 
+  # add a conditional to fix ampersand character only if str_to_title appears
+  # in the function call fn
+  if ("str_to_title" %in% all.names(body(fn))) {
+    fn <- function(x) {
+      stringr::str_replace_all(fn(x), "&Amp", "&amp")
+      }
+  }
+
   text_transform_impl(
     data,
     fn,
